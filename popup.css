@@ -1,0 +1,217 @@
+/* ── Popup Styles ── */
+:root {
+  --bg: #1e1e2e;
+  --surface: #282840;
+  --border: #3a3a5c;
+  --text: #e0e0f0;
+  --text-muted: #9090b0;
+  --accent: #7c6ff7;
+  --accent-hover: #6a5ce0;
+  --danger: #e05050;
+  --danger-hover: #c03030;
+  --ok: #50c878;
+  --warn: #f0a040;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 520px;
+  min-height: 300px;
+  max-height: 600px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  overflow-y: auto;
+}
+
+h1 {
+  font-size: 16px;
+  padding: 14px 16px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-danger  { background: var(--danger); color: #fff; }
+.btn-danger:hover  { background: var(--danger-hover); }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Progress ── */
+#start-section { padding: 16px; text-align: center; }
+
+#progress-section { padding: 12px 16px; display: none; }
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.2s;
+  border-radius: 4px;
+}
+.progress-text { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+.progress-detail {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Results ── */
+#results-section { display: none; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.section-header h2 { font-size: 13px; }
+.section-header .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+.badge-dead { background: var(--danger); color: #fff; }
+.badge-review { background: var(--warn); color: #1e1e2e; }
+
+.toggle-btns { display: flex; gap: 4px; }
+
+/* ── List ── */
+.link-list {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+}
+.link-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.link-list li:last-child { border-bottom: none; }
+.link-list input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); }
+.link-info { flex: 1; min-width: 0; }
+.link-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+  display: block;
+}
+.link-title:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+.link-url {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  cursor: pointer;
+  display: block;
+}
+.link-url:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+.link-status {
+  font-size: 11px;
+  color: var(--danger);
+  white-space: nowrap;
+}
+.link-status.review { color: var(--warn); }
+.link-path {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ── Action bar ── */
+.action-bar {
+  padding: 10px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ── Summary ── */
+.summary {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Empty state ── */
+.empty-msg {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ── Confirm dialog overlay ── */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+.overlay.show { display: flex; }
+.dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  width: 320px;
+  text-align: center;
+}
+.dialog p { margin-bottom: 16px; font-size: 13px; }
+.dialog .dialog-btns { display: flex; gap: 8px; justify-content: center; }

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>🔗 Bookmark Link Checker</h1>
+
+  <!-- ── Start ── -->
+  <div id="start-section" style="display:block">
+    <p style="margin-bottom:12px;color:var(--text-muted)">Chrome標準ブックマークのリンク生存チェックを実行します。</p>
+    <button id="btn-start" class="btn btn-primary">チェック開始</button>
+  </div>
+
+  <!-- ── Progress ── -->
+  <div id="progress-section" style="display:none">
+    <div class="progress-text" id="progress-text">準備中…</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-detail" id="progress-detail"></div>
+  </div>
+
+  <!-- ── Results ── -->
+  <div id="results-section" style="display:none">
+
+    <!-- Dead links -->
+    <div class="section-header">
+      <h2>🚫 デッドリンク <span class="badge badge-dead" id="dead-count">0</span></h2>
+      <div class="toggle-btns">
+        <button class="btn btn-sm btn-outline" id="dead-select-all">全選択</button>
+        <button class="btn btn-sm btn-outline" id="dead-deselect-all">全選択解除</button>
+      </div>
+    </div>
+    <ul class="link-list" id="dead-list"></ul>
+    <div class="action-bar" id="dead-action">
+      <button class="btn btn-danger" id="btn-delete">選択したブックマークを削除</button>
+    </div>
+
+    <!-- Needs review -->
+    <div class="section-header">
+      <h2>⚠️ 要確認（ログイン必要等）<span class="badge badge-review" id="review-count">0</span></h2>
+      <div class="toggle-btns">
+        <button class="btn btn-sm btn-outline" id="review-select-all">全選択</button>
+        <button class="btn btn-sm btn-outline" id="review-deselect-all">全選択解除</button>
+      </div>
+    </div>
+    <ul class="link-list" id="review-list"></ul>
+    <div class="action-bar" id="review-action">
+      <button class="btn btn-danger" id="btn-delete-review">選択したブックマークを削除</button>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary" id="summary"></div>
+
+    <!-- Re-run -->
+    <div style="padding:10px 16px;text-align:center;">
+      <button class="btn btn-primary" id="btn-rerun">もう一度チェック</button>
+    </div>
+  </div>
+
+  <!-- ── Confirm dialog ── -->
+  <div class="overlay" id="confirm-overlay">
+    <div class="dialog">
+      <p id="confirm-msg">選択した <strong id="confirm-count">0</strong> 件のブックマークを削除しますか？</p>
+      <div class="dialog-btns">
+        <button class="btn btn-outline" id="confirm-cancel">キャンセル</button>
+        <button class="btn btn-danger" id="confirm-ok">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
